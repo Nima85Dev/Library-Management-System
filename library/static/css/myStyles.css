@@ -1,0 +1,118 @@
+/* === Base Styles === */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+    color: #212529;
+}
+
+/* === Header === */
+.header {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* === Layout === */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.content {
+    flex-grow: 1;
+    padding: 2rem;
+}
+
+/* === Sidebar === */
+.sidebar {
+    width: 240px;
+    background-color: #343a40;
+    padding-top: 2rem;
+}
+
+.sidebar a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: #495057;
+    color: #ffe600;
+}
+
+/* === Navbar (if used elsewhere) === */
+.navbar {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand,
+.nav-link,
+.dropdown-item {
+    color: white !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover,
+.nav-link:hover,
+.dropdown-item:hover,
+.nav-item.active > .nav-link {
+    color: #ffe600 !important;
+}
+
+.dropdown-menu {
+    background-color: #343a40;
+}
+
+.dropdown-menu .dropdown-item {
+    color: white;
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-color: #495057;
+}
+
+/* === Cards & Alerts === */
+.card {
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Flash message badge-like colors */
+.alert-success { background-color: #d4edda; color: #155724; }
+.alert-danger  { background-color: #f8d7da; color: #721c24; }
+.alert-warning { background-color: #fff3cd; color: #856404; }
+.alert-info    { background-color: #d1ecf1; color: #0c5460; }
+
+/* === Buttons === */
+.btn {
+    border-radius: 0.5rem;
+}
+
+/* === Container === */
+.container {
+    max-width: 1340px;
+}
+
+/* === Footer === */
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 1rem;
+    background-color: #f1f1f1;
+    margin-top: auto;
+    color: #6c757d;
+}

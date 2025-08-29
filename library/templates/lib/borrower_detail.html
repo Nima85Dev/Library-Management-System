@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Borrower Details{% endblock %}
+{% block content %}
+<h2>Borrower: {{ object.user.username }}</h2>
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Email:</strong> {{ object.user.email }}</li>
+    <li class="list-group-item"><strong>Membership Start:</strong> {{ object.membership_start }}</li>
+    <li class="list-group-item"><strong>Active:</strong> {{ object.active|yesno:"Yes,No" }}</li>
+</ul>
+<a href="{% url 'borrower_update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'borrower_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

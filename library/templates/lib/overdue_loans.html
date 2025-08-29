@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Overdue Loans{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Overdue Loans</h2>
+    {% if user.is_staff %}
+        <a href="{% url 'manual_loan_create' %}" class="btn btn-success">+ Create Loan</a>
+    {% endif %}
+</div>
+
+{% if loans %}
+    <ul class="list-group">
+        {% for loan in loans %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <strong>{{ loan.book_copy.book.title }}</strong> - 
+                Borrower: {{ loan.borrower.user.username }} - 
+                <span class="text-danger">Due: {{ loan.due_date|date:"M d, Y" }}</span>
+            </div>
+            
+            {% if user.is_staff %}
+                <form method="post" action="{% url 'return_book' loan.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-primary">Return</button>
+                </form>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-success">There are no overdue loans.</div>
+{% endif %}
+{% endblock %}
+

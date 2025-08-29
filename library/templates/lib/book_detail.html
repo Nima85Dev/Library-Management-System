@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'book_list' %}" class="btn btn-secondary mb-3">← Back to Books</a>
+
+<h2>{{ book.title }}</h2>
+
+<p><strong>ISBN:</strong> {{ book.isbn }}</p>
+<p><strong>Authors:</strong> 
+    {% for author in book.authors.all %}
+        <a href="{% url 'author_detail' author.id %}">{{ author.name }}</a>{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        None
+    {% endfor %}
+</p>
+<p><strong>Categories:</strong> 
+    {% for category in book.categories.all %}
+        <a href="{% url 'category_list' %}">{{ category.name }}</a>{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        None
+    {% endfor %}
+</p>
+<p><strong>Published Year:</strong> {{ book.published_year }}</p>
+<p>{{ book.description }}</p>
+
+<h4>Available Copies</h4>
+<ul>
+    {% for copy in available_copies %}
+    <li>
+        Copy #{{ copy.copy_number }} -
+        <a href="{% url 'borrow_book' copy.id %}" class="btn btn-sm btn-primary">Borrow</a>
+    </li>
+    {% empty %}
+    <li>No copies currently available.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+{% if user.is_staff %}
+    <a href="{% url 'book_update' book.id %}" class="btn btn-warning">Edit Book</a>
+    <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">Delete Book</a>
+{% endif %}
+
+{% endblock %}

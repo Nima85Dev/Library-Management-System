@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>📊 Library Admin Dashboard</h1>
+
+<div>
+    <p><strong>Total Books:</strong> {{ total_books }}</p>
+    <p><strong>Total Book Copies:</strong> {{ total_copies }}</p>
+    <p><strong>Available Copies:</strong> {{ available_copies }}</p>
+    <p><strong>Total Borrowers:</strong> {{ total_borrowers }}</p>
+</div>
+
+<hr>
+
+<h2>🚨 Overdue Loans</h2>
+<ul>
+    {% for loan in overdue_loans %}
+        <li>{{ loan.borrower.user.username }} - {{ loan.book_copy }} (Due: {{ loan.due_date }})</li>
+    {% empty %}
+        <li>No overdue loans.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h2>📚 Top Borrowed Books</h2>
+<ol>
+    {% for book in top_books %}
+        <li>{{ book.title }} - {{ book.loan_count }} loans</li>
+    {% endfor %}
+</ol>
+{% endblock %}

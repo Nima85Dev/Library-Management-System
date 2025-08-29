@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ author.name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'author_list' %}" class="btn btn-secondary mb-3">← Back to Authors</a>
+
+<h2>{{ author.name }}</h2>
+
+{% if author.photo %}
+    <img src="{{ author.photo.url }}" alt="{{ author.name }}" class="img-thumbnail mb-3" style="max-width: 200px;">
+{% endif %}
+
+<p><strong>Birth Date:</strong> {{ author.birth_date|date:"F j, Y" }}</p>
+
+<p>{{ author.biography|linebreaks }}</p>
+
+<hr>
+
+<h4>Books by {{ author.name }}</h4>
+<ul>
+    {% for book in author.book_set.all %}
+        <li><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></li>
+    {% empty %}
+        <li>No books available.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+{% if user.is_staff %}
+    <a href="{% url 'author_update' author.id %}" class="btn btn-warning">Edit Author</a>
+    <a href="{% url 'author_delete' author.id %}" class="btn btn-danger">Delete Author</a>
+{% endif %}
+
+{% endblock %}

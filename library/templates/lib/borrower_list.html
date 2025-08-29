@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Borrowers{% endblock %}
+{% block content %}
+<h1>Borrowers</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Membership Start</th>
+            <th>Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for borrower in borrowers %}
+        <tr>
+            <td>{{ borrower.user.username }}</td>
+            <td>{{ borrower.membership_start }}</td>
+            <td>{{ borrower.active|yesno:"Yes,No" }}</td>
+            <td>
+                <a href="{% url 'borrower_detail' borrower.pk %}" class="btn btn-sm btn-info">View</a>
+                <a href="{% url 'borrower_update' borrower.pk %}" class="btn btn-sm btn-warning">Edit</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No borrowers found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

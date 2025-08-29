@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ form.instance.pk|yesno:"Edit Book,Add Book" }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'book_list' %}" class="btn btn-secondary mb-3">← Back to Books</a>
+
+<h2>{{ form.instance.pk|yesno:"Edit Book,Add Book" }}</h2>
+
+<form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{% url 'book_list' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+</form>
+{% endblock %}

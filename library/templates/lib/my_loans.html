@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}My Loans{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">📕 My Active Loans</h2>
+
+{% if active_loans %}
+    <ul class="list-group mb-4">
+        {% for loan in active_loans %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <strong>{{ loan.book_copy.book.title }}</strong><br>
+                <small class="text-muted">
+                    Due: {{ loan.due_date|date:"M d, Y" }}
+                    {% if loan.is_overdue %}
+                        <span class="text-danger ms-2">[Overdue]</span>
+                    {% endif %}
+                </small>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-info">You have no active loans.</div>
+{% endif %}
+
+<h3 class="mt-4">✅ Returned Loans</h3>
+
+{% if returned_loans %}
+    <ul class="list-group">
+        {% for loan in returned_loans %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <strong>{{ loan.book_copy.book.title }}</strong><br>
+                <small class="text-muted">Returned on {{ loan.return_date|date:"M d, Y" }}</small>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-secondary">You have no returned loans.</div>
+{% endif %}
+{% endblock %}
